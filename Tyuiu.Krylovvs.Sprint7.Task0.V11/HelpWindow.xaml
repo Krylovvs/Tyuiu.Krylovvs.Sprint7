@@ -1,0 +1,35 @@
+﻿<Window x:Class="Tyuiu.Krylovvs.Sprint7.Task0.V11.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
+        mc:Ignorable="d"
+        Title="HelpWindow" Height="430" Width="620"
+        WindowStartupLocation="CenterOwner">
+    <DockPanel Margin="15">
+        <Button DockPanel.Dock="Bottom" Content="Понятно" Width="100" HorizontalAlignment="Right"
+                Margin="0,10,0,0" Padding="6,3" Click="Close_Click"/>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Краткое руководство пользователя" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                <TextBlock Text="1. Хранение данных (CSV)" FontWeight="Bold" Margin="0,6,0,2"/>
+                <TextBlock TextWrapping="Wrap" Text="Данные хранятся в трёх файлах с разделителем «;»: departments.csv (подразделения), employees.csv (сотрудники) и family.csv (члены семьи). Для сохранения или загрузки выберите меню «Файл» или кнопки на панели инструментов."/>
+
+                <TextBlock Text="2. Работа с карточками сотрудников" FontWeight="Bold" Margin="0,10,0,2"/>
+                <TextBlock TextWrapping="Wrap" Text="Нажмите «Добавить» для создания новой записи. Выберите строку в таблице, отредактируйте поля в правой панели и нажмите «Применить изменения в таблице»."/>
+
+                <TextBlock Text="3. Поиск, фильтрация и сортировка" FontWeight="Bold" Margin="0,10,0,2"/>
+                <TextBlock TextWrapping="Wrap" Text="Используйте строку поиска (по ФИО, должности, телефону) и выпадающие списки над таблицей. Для сортировки по любому столбцу нажмите на его заголовок в таблице."/>
+
+                <TextBlock Text="4. Состав семьи и подразделения" FontWeight="Bold" Margin="0,10,0,2"/>
+                <TextBlock TextWrapping="Wrap" Text="Выделите сотрудника и нажмите «Семья», чтобы добавить или удалить родственников. Кнопка «Подразделения» открывает управление отделами и штатными единицами."/>
+
+                <TextBlock Text="5. Статистика и график ФОТ" FontWeight="Bold" Margin="0,10,0,2"/>
+                <TextBlock TextWrapping="Wrap" Text="В нижней строке окна отображается сводная статистика по текущей выборке. Кнопка «График ФОТ» открывает таблицу с расчётом месячного и годового ФОТ и гистограмму по отделам."/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

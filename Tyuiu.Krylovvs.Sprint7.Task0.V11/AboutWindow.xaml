@@ -1,0 +1,24 @@
+﻿<Window x:Class="Tyuiu.Krylovvs.Sprint7.Task0.V11.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
+        mc:Ignorable="d"
+        Title="AboutWindow" Height="270" Width="440"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20">
+        <TextBlock Text="АИС «Отдел кадров»" FontSize="20" FontWeight="Bold" Foreground="#2B579A"/>
+        <TextBlock Text="Версия 1.0 (.NET 8 / WPF)" Foreground="Gray" Margin="0,2,0,12"/>
+
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+            Настольное приложение для автоматизации кадрового учёта, ведения штатного расписания,
+            состава семей сотрудников и анализа фонда оплаты труда (ФОТ) с хранением данных в формате CSV.
+        </TextBlock>
+
+        <TextBlock Text="Стек технологий: C#, WPF (XAML), Библиотека классов, Unit-тесты (MSTest)."
+                   FontStyle="Italic" Margin="0,0,0,16"/>
+
+        <Button Content="Закрыть" Width="100" HorizontalAlignment="Right" Padding="6,3" Click="Close_Click"/>
+    </StackPanel>
+</Window>

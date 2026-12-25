@@ -1,0 +1,160 @@
+﻿<Window x:Class="Tyuiu.Krylovvs.Sprint7.Task0.V11.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
+        mc:Ignorable="d"
+        Title="HUH" Height="720" Width="1250"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- 1. Главное меню -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Файл">
+                <MenuItem Header="Загрузить из CSV..." Click="LoadCsv_Click"/>
+                <MenuItem Header="Сохранить в CSV..." Click="SaveCsv_Click"/>
+                <Separator/>
+                <MenuItem Header="Выход" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Данные">
+                <MenuItem Header="Добавить сотрудника" Click="AddEmployee_Click"/>
+                <MenuItem Header="Удалить выбранного" Click="DeleteEmployee_Click"/>
+                <MenuItem Header="Члены семьи сотрудника..." Click="OpenFamilyWindow_Click"/>
+                <MenuItem Header="Подразделения и штат..." Click="OpenDepartmentsWindow_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Аналитика">
+                <MenuItem Header="Диаграмма ФОТ и статистики" Click="OpenChartWindow_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Справка">
+                <MenuItem Header="Руководство пользователя" Click="OpenHelp_Click"/>
+                <MenuItem Header="О программе" Click="OpenAbout_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- 2. Инструментальная панель с подсказками -->
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button Content="📂 Загрузить" Click="LoadCsv_Click" ToolTip="Загрузить данные из CSV-файлов"/>
+                <Button Content="💾 Сохранить" Click="SaveCsv_Click" ToolTip="Сохранить текущие изменения в CSV"/>
+                <Separator/>
+                <Button Content="➕ Добавить" Click="AddEmployee_Click" ToolTip="Создать новую карточку сотрудника"/>
+                <Button Content="🗑 Удалить" Click="DeleteEmployee_Click" ToolTip="Удалить выбранного сотрудника"/>
+                <Button Content="👨‍👩‍👧 Семья" Click="OpenFamilyWindow_Click" ToolTip="Редактировать состав семьи выбранного сотрудника"/>
+                <Separator/>
+                <Button Content="🏢 Подразделения" Click="OpenDepartmentsWindow_Click" ToolTip="Управление подразделениями и штатными единицами"/>
+                <Button Content="📊 График ФОТ" Click="OpenChartWindow_Click" ToolTip="Построить гистограмму фонда оплаты труда по отделам"/>
+            </ToolBar>
+        </ToolBarTray>
+
+        <!-- 3. Панель статистики внизу -->
+        <StatusBar DockPanel.Dock="Bottom" Background="#F0F4F8" Padding="6">
+            <StatusBarItem>
+                <TextBlock x:Name="StatsTextBlock" FontWeight="SemiBold"
+                           Text="Сотрудников: 0 | ФОТ (мес): 0 ₽ | Средний оклад: 0 ₽ | Мин: 0 ₽ | Макс: 0 ₽"/>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- 4. Панель поиска и фильтрации -->
+        <Border DockPanel.Dock="Top" Background="#FAFAFA" BorderBrush="#DDD" BorderThickness="0,0,0,1" Padding="8">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Text="Поиск (ФИО / должность / тел.): " VerticalAlignment="Center"/>
+                <TextBox x:Name="SearchBox" Width="200" Margin="0,0,15,0" TextChanged="FilterChanged"
+                         ToolTip="Введите часть фамилии, должности или номера телефона"/>
+
+                <TextBlock Text="Подразделение: " VerticalAlignment="Center"/>
+                <ComboBox x:Name="DeptFilterCombo" Width="170" Margin="0,0,15,0" SelectionChanged="FilterChanged"
+                          DisplayMemberPath="Name" ToolTip="Фильтр по структурному подразделению"/>
+
+                <TextBlock Text="Образование: " VerticalAlignment="Center"/>
+                <ComboBox x:Name="EduFilterCombo" Width="140" Margin="0,0,15,0" SelectionChanged="FilterChanged"
+                          ToolTip="Фильтр по уровню образования">
+                    <ComboBoxItem Content="Все" IsSelected="True"/>
+                    <ComboBoxItem Content="Высшее"/>
+                    <ComboBoxItem Content="Среднее специальное"/>
+                    <ComboBoxItem Content="Среднее"/>
+                </ComboBox>
+
+                <Button Content="Сбросить фильтры" Click="ResetFilters_Click" Padding="8,2"
+                        ToolTip="Очистить строку поиска и вернуть все записи"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- 5. Основная рабочая область: Сетка данных + Форма редактирования -->
+        <Grid Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="360"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Сетка ввода-вывода (сортировка работает по клику на заголовок столбца) -->
+            <DataGrid x:Name="EmployeesGrid" Grid.Column="0" AutoGenerateColumns="False"
+                      IsReadOnly="True" SelectionMode="Single" CanUserSortColumns="True"
+                      SelectionChanged="EmployeesGrid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                    <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="110"/>
+                    <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="95"/>
+                    <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" Width="105"/>
+                    <DataGridTextColumn Header="Подразделение" Binding="{Binding DepartmentName}" Width="130"/>
+                    <DataGridTextColumn Header="Должность" Binding="{Binding Position}" Width="130"/>
+                    <DataGridTextColumn Header="Оклад (₽)" Binding="{Binding Salary, StringFormat=N2}" Width="95"/>
+                    <DataGridTextColumn Header="Стаж (лет)" Binding="{Binding ExperienceYears}" Width="75"/>
+                    <DataGridTextColumn Header="Образование" Binding="{Binding Education}" Width="110"/>
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Карточка редактирования выбранного сотрудника -->
+            <GroupBox Grid.Column="2" Header="Карточка сотрудника" Padding="8">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="EditPanel">
+                        <TextBlock Text="Фамилия:"/>
+                        <TextBox Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Имя:"/>
+                        <TextBox Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Отчество:"/>
+                        <TextBox Text="{Binding MiddleName, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Подразделение:"/>
+                        <ComboBox x:Name="EditDeptCombo" DisplayMemberPath="Name" SelectedValuePath="Id"
+                                  SelectedValue="{Binding DepartmentId}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Должность:"/>
+                        <TextBox Text="{Binding Position, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Оклад (₽):"/>
+                        <TextBox Text="{Binding Salary, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Дата рождения:"/>
+                        <DatePicker SelectedDate="{Binding BirthDate}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Дата зачисления:"/>
+                        <DatePicker SelectedDate="{Binding HireDate}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Стаж работы (лет):"/>
+                        <TextBox Text="{Binding ExperienceYears, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Образование:"/>
+                        <ComboBox SelectedValue="{Binding Education}" SelectedValuePath="Content" Margin="0,2,0,6">
+                            <ComboBoxItem Content="Высшее"/>
+                            <ComboBoxItem Content="Среднее специальное"/>
+                            <ComboBoxItem Content="Среднее"/>
+                        </ComboBox>
+
+                        <TextBlock Text="Телефон:"/>
+                        <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,6"/>
+
+                        <TextBlock Text="Домашний адрес:"/>
+                        <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,10"/>
+
+                        <Button Content="Применить изменения в таблице" Click="ApplyEdit_Click" Padding="6"
+                                Background="#2B579A" Foreground="White" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
