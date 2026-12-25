@@ -3,7 +3,7 @@
 namespace Tyuiu.Krylovvs.Sprint7.Task0.V11.Test
 {
     [TestClass]
-    public class HrCoreTests
+    public sealed class DataServiceTest
     {
         [TestMethod]
         public void CalculateGeneralStats_ReturnsCorrectMinMaxAvgSum()

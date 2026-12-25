@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
         mc:Ignorable="d"
         Title="DepartmentsWindow" Height="420" Width="620"
-        WindowStartupLocation="CenterOwner" >
+        WindowStartupLocation="CenterOwner" 
+        Style="{StaticResource {x:Type Window}}">
     <DockPanel Margin="10">
         <!-- Форма добавления / редактирования подразделения -->
         <GroupBox DockPanel.Dock="Bottom" Header="Добавить новое подразделение" Padding="8" Margin="0,10,0,0">
@@ -18,7 +19,7 @@
                 <TextBox x:Name="StaffCountBox" Width="60" Text="1" Margin="0,0,12,0" ToolTip="Количество ставок по штатному расписанию"/>
 
                 <Button Content="➕ Добавить" Click="AddDept_Click" Padding="10,3"
-                        Background="#2B579A" Foreground="White"/>
+                        />
             </StackPanel>
         </GroupBox>
 

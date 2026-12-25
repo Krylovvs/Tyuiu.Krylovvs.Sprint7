@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
         mc:Ignorable="d"
-        Title="HUH" Height="720" Width="1250"
-        WindowStartupLocation="CenterScreen">
+        Title="HUH" Height="720" Width="1366"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource {x:Type Window}}">
     <DockPanel>
         <!-- 1. Главное меню -->
         <Menu DockPanel.Dock="Top">
@@ -47,7 +48,7 @@
         </ToolBarTray>
 
         <!-- 3. Панель статистики внизу -->
-        <StatusBar DockPanel.Dock="Bottom" Background="#F0F4F8" Padding="6">
+        <StatusBar DockPanel.Dock="Bottom" Padding="6">
             <StatusBarItem>
                 <TextBlock x:Name="StatsTextBlock" FontWeight="SemiBold"
                            Text="Сотрудников: 0 | ФОТ (мес): 0 ₽ | Средний оклад: 0 ₽ | Мин: 0 ₽ | Макс: 0 ₽"/>
@@ -55,7 +56,7 @@
         </StatusBar>
 
         <!-- 4. Панель поиска и фильтрации -->
-        <Border DockPanel.Dock="Top" Background="#FAFAFA" BorderBrush="#DDD" BorderThickness="0,0,0,1" Padding="8">
+        <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" Padding="8">
             <WrapPanel VerticalAlignment="Center">
                 <TextBlock Text="Поиск (ФИО / должность / тел.): " VerticalAlignment="Center"/>
                 <TextBox x:Name="SearchBox" Width="200" Margin="0,0,15,0" TextChanged="FilterChanged"
@@ -151,7 +152,7 @@
                         <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,0,10"/>
 
                         <Button Content="Применить изменения в таблице" Click="ApplyEdit_Click" Padding="6"
-                                Background="#2B579A" Foreground="White" FontWeight="SemiBold"/>
+                                 FontWeight="SemiBold"/>
                     </StackPanel>
                 </ScrollViewer>
             </GroupBox>

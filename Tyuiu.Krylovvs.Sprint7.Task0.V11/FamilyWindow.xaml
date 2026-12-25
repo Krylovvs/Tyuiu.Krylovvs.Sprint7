@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
         mc:Ignorable="d"
         Title="FamilyWindow" Height="460" Width="760"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource {x:Type Window}}">
     <DockPanel Margin="10">
         <!-- Заголовок с ФИО выбранного сотрудника -->
         <TextBlock x:Name="EmployeeHeaderText" DockPanel.Dock="Top" FontSize="14" FontWeight="Bold"
@@ -40,7 +41,7 @@
                     <DatePicker x:Name="BirthDatePicker" Width="115"/>
                 </StackPanel>
                 <Button Content="➕ Добавить" Click="AddMember_Click" Padding="10,4" VerticalAlignment="Bottom"
-                        Background="#2B579A" Foreground="White" ToolTip="Добавить запись в список семьи"/>
+                        ToolTip="Добавить запись в список семьи"/>
             </WrapPanel>
         </GroupBox>
 

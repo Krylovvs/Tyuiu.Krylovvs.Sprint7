@@ -6,17 +6,18 @@
         xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
         mc:Ignorable="d"
         Title="AboutWindow" Height="270" Width="440"
-        ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
-    <StackPanel Margin="20">
-        <TextBlock Text="АИС «Отдел кадров»" FontSize="20" FontWeight="Bold" Foreground="#2B579A"/>
-        <TextBlock Text="Версия 1.0 (.NET 8 / WPF)" Foreground="Gray" Margin="0,2,0,12"/>
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        Style="{StaticResource {x:Type Window}}"
+        >
+    <StackPanel Margin="20" Background="#DCC9A9">
+        <TextBlock Text="НКО K4M2 TEAM" FontSize="20" FontWeight="Bold" Foreground="#B83A2D"/>
+        <TextBlock Text="-Товар неподлежит возврату" Foreground="Gray" Margin="0,2,0,12"/>
 
         <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
-            Настольное приложение для автоматизации кадрового учёта, ведения штатного расписания,
-            состава семей сотрудников и анализа фонда оплаты труда (ФОТ) с хранением данных в формате CSV.
+            Доска-верх программа для каких-то HR штуковин с хранением данных в формате CSV.
         </TextBlock>
 
-        <TextBlock Text="Стек технологий: C#, WPF (XAML), Библиотека классов, Unit-тесты (MSTest)."
+        <TextBlock Text="P.S: Banana"
                    FontStyle="Italic" Margin="0,0,0,16"/>
 
         <Button Content="Закрыть" Width="100" HorizontalAlignment="Right" Padding="6,3" Click="Close_Click"/>

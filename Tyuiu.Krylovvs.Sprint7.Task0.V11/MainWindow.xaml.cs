@@ -40,7 +40,7 @@ namespace Tyuiu.Krylovvs.Sprint7.Task0.V11
             // Если данных ещё нет — создаём демо-набор и сохраняем в CSV
             if (!File.Exists(System.IO.Path.Combine(_currentDataFolder, "employees.csv")))
             {
-                SeedDemoData();
+                //SeedDemoData();
                 _storage.SaveAll(_currentDataFolder, _departments, _employees, _familyMembers);
             }
             else

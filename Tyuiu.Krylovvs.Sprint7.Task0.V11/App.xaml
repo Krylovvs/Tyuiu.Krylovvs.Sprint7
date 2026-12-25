@@ -4,6 +4,16 @@
              xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <!-- Палитра -->
+        <SolidColorBrush x:Key="WinBackgroundBrush" Color="#F5F7FA"/>
+        <SolidColorBrush x:Key="WinForegroundBrush" Color="#1E242B"/>
+
+        <!-- Общий стиль для всех окон -->
+        <Style TargetType="{x:Type Window}">
+            <Setter Property="Background" Value="{DynamicResource WinBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource WinForegroundBrush}"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
     </Application.Resources>
 </Application>

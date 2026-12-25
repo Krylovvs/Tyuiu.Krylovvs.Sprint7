@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:Tyuiu.Krylovvs.Sprint7.Task0.V11"
         mc:Ignorable="d"
         Title="Стата" Height="560" Width="820"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        Style="{StaticResource {x:Type Window}}">
     <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="180"/>
@@ -25,7 +26,7 @@
         </DataGrid>
 
         <GroupBox Grid.Row="2" Header="Гистограмма месячного фонда заработной платы (ФОТ) по подразделениям">
-            <Canvas x:Name="ChartCanvas" Background="White" SizeChanged="ChartCanvas_SizeChanged"/>
+            <Canvas x:Name="ChartCanvas" SizeChanged="ChartCanvas_SizeChanged"/>
         </GroupBox>
     </Grid>
 </Window>
